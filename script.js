@@ -142,7 +142,7 @@
         // That way, we can change the brightness (l, luminosity) at our needs
         maxnum = Math.max(rrange, grange, brange)
         minnum = Math.min(rrange, grange, brange)
-        diferencia = maxnum - minnum    // difference from from the biggest value to the tiniest
+        difference = maxnum - minnum    // difference from from the biggest value to the tiniest
 
         l = (maxnum + minnum) / 2
 
@@ -158,19 +158,19 @@
         //
         // This means, the closer the luminosity gets to 0.5, the more color there is
         // the furthest it is, then there is less color and more black or white 
-        if (diferencia === 0){
-            s = diferencia
+        if (difference === 0){
+            s = difference
             h = 0
         }else{
-            s = diferencia / (1 - Math.abs((l * 2) - 1))
+            s = difference / (1 - Math.abs((l * 2) - 1))
 
             if (maxnum === rrange){
-                h = 60 * ((grange - brange) / diferencia)
+                h = 60 * ((grange - brange) / difference)
                 if (h < 0) h = h + 360        // Imagine the colors to be in a circle which is divided in 3 sectors, red green and blue respectively
             }else if (maxnum === grange){                               // This piece of codes tells us 2 things, which sector of the circle the inputed color is
-                h = 60 * (((brange - rrange) / diferencia) + 2)         // And in which direction it is deviating
+                h = 60 * (((brange - rrange) / difference) + 2)         // And in which direction it is deviating
             }else{                                                      // 
-                h = 60 * (((rrange - grange) / diferencia) + 4)         //
+                h = 60 * (((rrange - grange) / difference) + 4)         //
             }
         }
 
@@ -204,22 +204,22 @@
 
         maxnum = Math.max(rrange, grange, brange)
         minnum = Math.min(rrange, grange, brange)
-        diferencia = maxnum - minnum
+        difference = maxnum - minnum
 
         l = (maxnum + minnum) / 2
 
-        if (diferencia === 0){
-            s = diferencia
+        if (difference === 0){
+            s = difference
             h = 0
         }else{
-            s = diferencia / (1 - Math.abs((l * 2) - 1))
+            s = difference / (1 - Math.abs((l * 2) - 1))
 
             if (maxnum === rrange){
-                h = 60 * (((grange - brange) / diferencia) % 6)
+                h = 60 * (((grange - brange) / difference) % 6)
             }else if (maxnum === grange){
-                h = 60 * (((brange - rrange) / diferencia) + 2)
+                h = 60 * (((brange - rrange) / difference) + 2)
             }else{
-                h = 60 * (((rrange - grange) / diferencia) + 4)
+                h = 60 * (((rrange - grange) / difference) + 4)
             }
         }
 
@@ -252,22 +252,22 @@
 
         maxnum = Math.max(rrange, grange, brange)
         minnum = Math.min(rrange, grange, brange)
-        diferencia = maxnum - minnum
+        difference = maxnum - minnum
 
         l = (maxnum + minnum) / 2
 
-        if (diferencia === 0){
-            s = diferencia
+        if (difference === 0){
+            s = difference
             h = 0
         }else{
-            s = diferencia / (1 - Math.abs((l * 2) - 1))
+            s = difference / (1 - Math.abs((l * 2) - 1))
 
             if (maxnum === rrange){
-                h = 60 * (((grange - brange) / diferencia) % 6)
+                h = 60 * (((grange - brange) / difference) % 6)
             }else if (maxnum === grange){
-                h = 60 * (((brange - rrange) / diferencia) + 2)
+                h = 60 * (((brange - rrange) / difference) + 2)
             }else{
-                h = 60 * (((rrange - grange) / diferencia) + 4)
+                h = 60 * (((rrange - grange) / difference) + 4)
             }
         }
 
