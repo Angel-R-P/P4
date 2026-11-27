@@ -1,0 +1,128 @@
+body {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 18px;
+    background: rgb(77, 77, 77);
+    padding: 20px;
+    color: black;
+}
+
+div {
+    margin: 10px 10px 20px 0;
+    padding: 10px;
+    background: rgb(105, 105, 105);
+    box-shadow: 10px 10px black;
+    min-width: 30%;
+    width: fit-content;
+    border: solid black 3px;
+}
+
+input {
+    background: rgb(210, 210, 210);
+    box-shadow: 5px 5px black;
+    border-radius: 0px;
+    border: 0;
+    margin: 5px 0 5px 0;
+}
+
+p{
+    margin: 0;
+}
+
+input:focus {
+    outline: none;
+}
+
+input[type=text]{
+    width: 200px;
+}
+
+input[type=range]{
+    width: 400px;
+}
+
+input[type=radio]{
+    margin: 0;
+    margin-left: 10px;
+}
+
+div.no-style-div-1{
+    all: revert;
+    border: solid 3px black;
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    box-shadow: 10px 10px black;
+    background: rgb(105, 105, 105);
+}
+
+div.color-show{
+    box-shadow: none;
+    border: none;
+    margin: 0;
+    min-width: 0;
+    width: 50px;
+    height: 50px;
+}
+
+div.color-palette-1{
+    box-shadow: none;
+    margin: 0;
+    min-width: 0;
+    width: 50px;
+    height: 50px;
+    border: none;
+}
+
+div.no-style-div-2{
+    all: revert;
+    width: fit-content;
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 20px;
+    row-gap: 0;
+    justify-content: center;
+    align-items: center;
+    order: 2;
+    background: rgb(105, 105, 105);
+    margin-right: 10px;
+}
+
+div.no-style-div-2{
+    all: revert;
+    width: fit-content;
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 20px;
+    row-gap: 0;
+    justify-content: center;
+    align-items: center;
+    order: 2;
+    background: rgb(105, 105, 105);
+    margin-right: 10px;
+}
+
+div.no-style-div-3{
+    all: revert;
+    width: fit-content;
+    display: grid;
+    grid-template-columns: auto;
+    column-gap: 20px;
+    row-gap: 0;
+    justify-content: center;
+    align-items: center;
+    order: 2;
+    background: rgb(105, 105, 105);
+    margin-right: 10px;
+}
+
+div.no-style-div-4{
+    all: revert;
+    border: none;
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+    box-shadow: none;
+    background: rgb(105, 105, 105);
+}

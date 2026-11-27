@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+
+    <meta charset="utf-8">
+    <title>Página de Ángel</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+
+  </head>
+  <body onload="carga()">
+    
+    <b>ÁNGEL RUIZ PAYÁN</b><br>
+    <b>CODIGOS DE COLORES</b>
+    
+    <div>
+      Rojo.: <input type="range" min="0" max="255" id="rojo" oninput="actualizarnumero(rojo, numrojo)" value="0"> 
+      <input type="number" id="numrojo" oninput="actualizarnumero(numrojo, rojo)" value="0" min="0" max="255" 
+            onblur="checknum(numrojo, rojo)" onkeydown="if (event.key === 'Enter') checknum(numrojo, rojo)">
+
+      <input type="text" readonly id="numrojohex" value="00"><br>
+
+      Verde: <input type="range" min="0" max="255" id="verde" oninput="actualizarnumero(verde, numverde)" value="0"> 
+      <input type="number" id="numverde"oninput="actualizarnumero(numverde, verde)" value="0" min="0" max="255"
+            onblur="checknum(numverde, verde)" onkeydown="if (event.key === 'Enter') checknum(numverde, verde)">
+
+      <input type="text" readonly id="numverdehex" value="00"><br>
+
+      Azul.: <input type="range" min="0" max="255" id="azul" oninput="actualizarnumero(azul, numazul)" value="0"> 
+      <input type="number" id="numazul" oninput="actualizarnumero(numazul, azul)" value="0" min="0" max="255"
+            onblur="checknum(numazul, azul)" onkeydown="if (event.key === 'Enter') checknum(numazul, azul)">
+
+      <input type="text" readonly id="numazulhex" value="00">
+    </div>
+
+    <div>
+      RGB: <input type="text" readonly id="codigo1"><br>
+      Hex: <input type="text" readonly id="codigo2"><br><br>
+      inverso ---------------- <br><br>
+      <input type="text" readonly id="in1" hidden> <input type="text" readonly id="in2" hidden> <input type="text" readonly id="in3" hidden>
+      RGB: <input type="text" readonly id="codigo3"><br>
+      Hex: <input type="text" readonly id="codigo4"><br>
+    </div>
+
+    <div class="no-style-div-1">
+      <div id="panel1" class="color-show"></div>
+      <div id="panel2" class="color-show"></div>
+    </div>
+
+    Degradado a gris:
+    <div class="no-style-div-1">
+      <div class="color-palette-1" id="greyscale_1"></div>
+      <div class="color-palette-1" id="greyscale_2"></div>
+      <div class="color-palette-1" id="greyscale_3"></div>
+      <div class="color-palette-1" id="greyscale_4"></div>
+      <div class="color-palette-1" id="greyscale_5"></div>
+    </div>
+
+    Monocromatico:
+    <div class="no-style-div-1">
+      <div class="no-style-div-3">
+
+        <div class="no-style-div-4">
+          <div class="color-palette-1" id="monocroma_7_1" hidden></div>
+          <div class="color-palette-1" id="monocroma_8_1" hidden></div>
+          <div class="color-palette-1" id="monocroma_9_1" hidden></div>
+          <div class="color-palette-1" id="monocroma_10_1" hidden></div>
+          
+          <div class="color-palette-1" id="monocroma_1_1"></div>
+          <div class="color-palette-1" id="monocroma_2_1"></div>
+          <div class="color-palette-1" id="monocroma_3_1"></div>
+          <div class="color-palette-1" id="monocroma_4_1"></div>
+          <div class="color-palette-1" id="monocroma_5_1"></div>
+        </div>
+
+        <div class="no-style-div-4">
+          <div class="color-palette-1" id="monocroma_7_2" hidden></div>
+          <div class="color-palette-1" id="monocroma_8_2" hidden></div>
+          <div class="color-palette-1" id="monocroma_9_2" hidden></div>
+          <div class="color-palette-1" id="monocroma_10_2" hidden></div>
+          
+          <div class="color-palette-1" id="monocroma_1_2"></div>
+          <div class="color-palette-1" id="monocroma_2_2"></div>
+          <div class="color-palette-1" id="monocroma_3_2"></div>
+          <div class="color-palette-1" id="monocroma_4_2"></div>
+          <div class="color-palette-1" id="monocroma_5_2"></div>
+        </div>
+
+      </div>
+      <div class="no-style-div-2">
+        <input type="radio" name="monocroma" value="bright" onchange="carga()" checked id="bright"><p>Bright</p>
+        <input type="radio" name="monocroma" value="dark" onchange="carga()" id="dark"><p>Dark</p>
+        <input type="radio" name="monocroma" value="full" onchange="carga()" id="full"><p>Full</p>
+      </div>
+    </div>
+  </body>
+</html>
