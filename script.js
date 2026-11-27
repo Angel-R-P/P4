@@ -1,17 +1,17 @@
 {
-    function carga(){
-        calcular()
+    function update(){
+        calculateDecToHex()
         rgbToMono()
 
         if (bright.checked == true){
-            monocromaticoBright(red, green, blue, "1")
-            monocromaticoBright(in1, in2, in3, "2")
+            monochromaticBright(red, green, blue, "1")
+            monochromaticBright(in1, in2, in3, "2")
         }else if (dark.checked == true){
-            monocromaticoDark(red, green, blue, "1")
-            monocromaticoDark(in1, in2, in3, "2")
+            monochromaticDark(red, green, blue, "1")
+            monochromaticDark(in1, in2, in3, "2")
         }else{
-            monocromaticoFull(red, green, blue, "1")
-            monocromaticoFull(in1, in2, in3, "2")
+            monochromaticFull(red, green, blue, "1")
+            monochromaticFull(in1, in2, in3, "2")
         }
     }
 }
@@ -20,28 +20,28 @@
 {
     // This function alongside checknum(x, y) its used to set the value
     // of both the slide bars and the number box alongside them
-    function actualizarnumero(x, y){
+    function updateNumber(x, y){
         if (x.value === "") return;
         y.value = x.value
-        carga()
+        update()
     }
 
     // This function is used to calculate the conversion to hexadecimal
     // and to calculate the inverted color
-    function calcular(){
-        codigo1.value = "RGB(" + red.value + ", " + green.value + ", " + blue.value + ")"
-        panel1.style.background = codigo1.value
+    function calculateDecToHex(){
+        code1.value = "RGB(" + red.value + ", " + green.value + ", " + blue.value + ")"
+        panel1.style.background = code1.value
 
         // we transform the decimal numbers to hexadecimal, eacg one its only 2 hexadecimal characters
         numredhex.value=(1*numred.value).toString(16).padStart(2, "0")
         numgreenhex.value=(1*numgreen.value).toString(16).padStart(2, "0")
         numbluehex.value=(1*numblue.value).toString(16).padStart(2, "0")
 
-        codigo2.value = "#" + numredhex.value + numgreenhex.value + numbluehex.value
+        code2.value = "#" + numredhex.value + numgreenhex.value + numbluehex.value
 
-        red.style.accentColor = codigo2.value
-        green.style.accentColor = codigo2.value
-        blue.style.accentColor = codigo2.value
+        red.style.accentColor = code2.value
+        green.style.accentColor = code2.value
+        blue.style.accentColor = code2.value
 
         // we calculate the distance to the half 255, since its noy
         // an integer, we have to intercalate between 127 and 128 depending
@@ -75,8 +75,8 @@
         innumgreenhex=(1*in2.value).toString(16).padStart(2, "0")
         innumbluehex=(1*in3.value).toString(16).padStart(2, "0")
 
-        codigo3.value = "RGB(" + in1.value + ", " + in2.value + ", " + in3.value + ")"
-        codigo4.value = "#" + innumredhex + innumgreenhex + innumbluehex
+        code3.value = "RGB(" + in1.value + ", " + in2.value + ", " + in3.value + ")"
+        code4.value = "#" + innumredhex + innumgreenhex + innumbluehex
     }
 
     // This function checks if the inputed number is either above 255
@@ -89,7 +89,7 @@
             x.value = Number(x.max)
         }
 
-        actualizarnumero(x, y)
+        updateNumber(x, y)
     }
 }
 
@@ -98,7 +98,7 @@
     // This function is used to gradually transform a color to its 
     // grayscale value
     function rgbToMono(){
-        greyscale_1.style.background = codigo1.value
+        greyscale_1.style.background = code1.value
 
         r = Number(red.value)
         g = Number(green.value)
@@ -124,8 +124,8 @@
 
     // This function its used to calculate a monochromatic palette of
     // the inputed color from the color itself, to the second more bright color (the last one its pure white)
-    function monocromaticoBright(x, y, z, a){
-        document.getElementById("monocroma_1_" + a).style.background = "RGB(" + x.value + "," + y.value + "," + z.value + ")"
+    function monochromaticBright(x, y, z, a){
+        document.getElementById("monochrome_1_" + a).style.background = "RGB(" + x.value + "," + y.value + "," + z.value + ")"
 
         r = Number(x.value)
         g = Number(y.value)
@@ -178,21 +178,21 @@
         // step its always white,
         lfactor = ((l*100)/5)
 
-        document.getElementById("monocroma_2_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 1)) + "%)"
-        document.getElementById("monocroma_3_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 2)) + "%)" 
-        document.getElementById("monocroma_4_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 3)) + "%)"
-        document.getElementById("monocroma_5_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 4)) + "%)"
-        document.getElementById("monocroma_7_" + a).hidden = true
-        document.getElementById("monocroma_8_" + a).hidden = true
-        document.getElementById("monocroma_9_" + a).hidden = true
-        document.getElementById("monocroma_10_" + a).hidden = true
+        document.getElementById("monochrome_2_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 1)) + "%)"
+        document.getElementById("monochrome_3_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 2)) + "%)" 
+        document.getElementById("monochrome_4_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 3)) + "%)"
+        document.getElementById("monochrome_5_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 4)) + "%)"
+        document.getElementById("monochrome_7_" + a).hidden = true
+        document.getElementById("monochrome_8_" + a).hidden = true
+        document.getElementById("monochrome_9_" + a).hidden = true
+        document.getElementById("monochrome_10_" + a).hidden = true
     }
 
     // This function does the exact same thing as the previous one
     // with the only difference being that the limunance exponent its inverted
     // so it goes from the inputed color to the second darkest, since the darkest one is pure black
-    function monocromaticoDark(x, y, z, a){
-        document.getElementById("monocroma_1_" + a).style.background = "RGB(" + x.value + "," + y.value + "," + z.value + ")"
+    function monochromaticDark(x, y, z, a){
+        document.getElementById("monochrome_1_" + a).style.background = "RGB(" + x.value + "," + y.value + "," + z.value + ")"
 
         r = Number(x.value)
         g = Number(y.value)
@@ -227,20 +227,20 @@
 
         lfactor = -((l*100)/5)
 
-        document.getElementById("monocroma_2_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 1)) + "%)"
-        document.getElementById("monocroma_3_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 2)) + "%)" 
-        document.getElementById("monocroma_4_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 3)) + "%)"
-        document.getElementById("monocroma_5_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 4)) + "%)"
-        document.getElementById("monocroma_7_" + a).hidden = true
-        document.getElementById("monocroma_8_" + a).hidden = true
-        document.getElementById("monocroma_9_" + a).hidden = true
-        document.getElementById("monocroma_10_" + a).hidden = true
+        document.getElementById("monochrome_2_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 1)) + "%)"
+        document.getElementById("monochrome_3_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 2)) + "%)" 
+        document.getElementById("monochrome_4_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 3)) + "%)"
+        document.getElementById("monochrome_5_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 4)) + "%)"
+        document.getElementById("monochrome_7_" + a).hidden = true
+        document.getElementById("monochrome_8_" + a).hidden = true
+        document.getElementById("monochrome_9_" + a).hidden = true
+        document.getElementById("monochrome_10_" + a).hidden = true
     }
 
     // This function also does the same, but gives the full spectrum
     // from second darkest to second brightest
-    function monocromaticoFull(x, y, z, a){
-        document.getElementById("monocroma_1_" + a).style.background = "RGB(" + x.value + "," + y.value + "," + z.value + ")"
+    function monochromaticFull(x, y, z, a){
+        document.getElementById("monochrome_1_" + a).style.background = "RGB(" + x.value + "," + y.value + "," + z.value + ")"
 
         r = Number(x.value)
         g = Number(y.value)
@@ -273,18 +273,18 @@
 
         lfactor = -((l*100)/5)
 
-        document.getElementById("monocroma_2_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)-(lfactor * 1)) + "%)"
-        document.getElementById("monocroma_3_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)-(lfactor * 2)) + "%)" 
-        document.getElementById("monocroma_4_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)-(lfactor * 3)) + "%)"
-        document.getElementById("monocroma_5_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)-(lfactor * 4)) + "%)"
+        document.getElementById("monochrome_2_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)-(lfactor * 1)) + "%)"
+        document.getElementById("monochrome_3_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)-(lfactor * 2)) + "%)" 
+        document.getElementById("monochrome_4_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)-(lfactor * 3)) + "%)"
+        document.getElementById("monochrome_5_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)-(lfactor * 4)) + "%)"
         
-        document.getElementById("monocroma_7_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 4)) + "%)"
-        document.getElementById("monocroma_7_" + a).hidden = false
-        document.getElementById("monocroma_8_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 3)) + "%)"
-        document.getElementById("monocroma_8_" + a).hidden = false
-        document.getElementById("monocroma_9_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 2)) + "%)"
-        document.getElementById("monocroma_9_" + a).hidden = false
-        document.getElementById("monocroma_10_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 1)) + "%)"
-        document.getElementById("monocroma_10_" + a).hidden = false
+        document.getElementById("monochrome_7_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 4)) + "%)"
+        document.getElementById("monochrome_7_" + a).hidden = false
+        document.getElementById("monochrome_8_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 3)) + "%)"
+        document.getElementById("monochrome_8_" + a).hidden = false
+        document.getElementById("monochrome_9_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 2)) + "%)"
+        document.getElementById("monochrome_9_" + a).hidden = false
+        document.getElementById("monochrome_10_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 1)) + "%)"
+        document.getElementById("monochrome_10_" + a).hidden = false
     }
 }
