@@ -4,13 +4,13 @@
         rgbToMono()
 
         if (bright.checked == true){
-            monocromaticoBright(rojo, verde, azul, "1")
+            monocromaticoBright(red, green, blue, "1")
             monocromaticoBright(in1, in2, in3, "2")
         }else if (dark.checked == true){
-            monocromaticoDark(rojo, verde, azul, "1")
+            monocromaticoDark(red, green, blue, "1")
             monocromaticoDark(in1, in2, in3, "2")
         }else{
-            monocromaticoFull(rojo, verde, azul, "1")
+            monocromaticoFull(red, green, blue, "1")
             monocromaticoFull(in1, in2, in3, "2")
         }
     }
@@ -29,19 +29,19 @@
     // This function is used to calculate the conversion to hexadecimal
     // and to calculate the inverted color
     function calcular(){
-        codigo1.value = "RGB(" + rojo.value + ", " + verde.value + ", " + azul.value + ")"
+        codigo1.value = "RGB(" + red.value + ", " + green.value + ", " + blue.value + ")"
         panel1.style.background = codigo1.value
 
         // we transform the decimal numbers to hexadecimal, eacg one its only 2 hexadecimal characters
-        numrojohex.value=(1*numrojo.value).toString(16).padStart(2, "0")
-        numverdehex.value=(1*numverde.value).toString(16).padStart(2, "0")
-        numazulhex.value=(1*numazul.value).toString(16).padStart(2, "0")
+        numredhex.value=(1*numred.value).toString(16).padStart(2, "0")
+        numgreenhex.value=(1*numgreen.value).toString(16).padStart(2, "0")
+        numbluehex.value=(1*numblue.value).toString(16).padStart(2, "0")
 
-        codigo2.value = "#" + numrojohex.value + numverdehex.value + numazulhex.value
+        codigo2.value = "#" + numredhex.value + numgreenhex.value + numbluehex.value
 
-        rojo.style.accentColor = codigo2.value
-        verde.style.accentColor = codigo2.value
-        azul.style.accentColor = codigo2.value
+        red.style.accentColor = codigo2.value
+        green.style.accentColor = codigo2.value
+        blue.style.accentColor = codigo2.value
 
         // we calculate the distance to the half 255, since its noy
         // an integer, we have to intercalate between 127 and 128 depending
@@ -50,33 +50,33 @@
         // Knowing the distance, we can invert the value easily
         // like the absolute of a number, but instead of the distance to 0
         // the distance to the half of 255
-        if (rojo.value*1 <= 128) {
-            in1.value = rojo.value*1 + ((128 - rojo.value*1)*2)-1
+        if (red.value*1 <= 128) {
+            in1.value = red.value*1 + ((128 - red.value*1)*2)-1
         }else{
-            in1.value = 128 - (rojo.value*1 - 127)
+            in1.value = 128 - (red.value*1 - 127)
         }
 
-        if (verde.value*1 <= 128) {
-            in2.value = verde.value*1 + ((128 - verde.value*1)*2)-1
+        if (green.value*1 <= 128) {
+            in2.value = green.value*1 + ((128 - green.value*1)*2)-1
         }else{
-            in2.value = 128 - (verde.value*1 - 127)
+            in2.value = 128 - (green.value*1 - 127)
         }
 
-        if (azul.value*1 <= 128) {
-            in3.value = azul.value*1 + ((128 - azul.value*1)*2)-1
+        if (blue.value*1 <= 128) {
+            in3.value = blue.value*1 + ((128 - blue.value*1)*2)-1
         }else{
-            in3.value = 128 - (azul.value*1 - 127)
+            in3.value = 128 - (blue.value*1 - 127)
         }
 
         panel2.style.background = "RGB(" + in1.value + ", " + in2.value + ", " + in3.value + ")"
 
         // we calculate the hexadecimal value of the inverted color
-        innumrojohex=(1*in1.value).toString(16).padStart(2, "0")
-        innumverdehex=(1*in2.value).toString(16).padStart(2, "0")
-        innumazulhex=(1*in3.value).toString(16).padStart(2, "0")
+        innumredhex=(1*in1.value).toString(16).padStart(2, "0")
+        innumgreenhex=(1*in2.value).toString(16).padStart(2, "0")
+        innumbluehex=(1*in3.value).toString(16).padStart(2, "0")
 
         codigo3.value = "RGB(" + in1.value + ", " + in2.value + ", " + in3.value + ")"
-        codigo4.value = "#" + innumrojohex + innumverdehex + innumazulhex
+        codigo4.value = "#" + innumredhex + innumgreenhex + innumbluehex
     }
 
     // This function checks if the inputed number is either above 255
@@ -100,9 +100,9 @@
     function rgbToMono(){
         greyscale_1.style.background = codigo1.value
 
-        r = Number(rojo.value)
-        g = Number(verde.value)
-        b = Number(azul.value)
+        r = Number(red.value)
+        g = Number(green.value)
+        b = Number(blue.value)
         media = Math.floor((r + g + b) / 3)
 
         rdiv = r - media

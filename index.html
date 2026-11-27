@@ -3,7 +3,7 @@
   <head>
 
     <meta charset="utf-8">
-    <title>Página de Ángel</title>
+    <title>Color palettes</title>
 
     <link rel="stylesheet" href="style.css">
     <script src="script.js"></script>
@@ -11,33 +11,33 @@
   </head>
   <body onload="carga()">
     
-    <b>ÁNGEL RUIZ PAYÁN</b><br>
-    <b>CODIGOS DE COLORES</b>
+    <b>ANGEL-R-P</b><br>
+    <b>Color palettes</b>
     
     <div>
-      Rojo.: <input type="range" min="0" max="255" id="rojo" oninput="actualizarnumero(rojo, numrojo)" value="0"> 
-      <input type="number" id="numrojo" oninput="actualizarnumero(numrojo, rojo)" value="0" min="0" max="255" 
-            onblur="checknum(numrojo, rojo)" onkeydown="if (event.key === 'Enter') checknum(numrojo, rojo)">
+      Red.: <input type="range" min="0" max="255" id="red" oninput="actualizarnumero(red, numred)" value="0"> 
+      <input type="number" id="numred" oninput="actualizarnumero(numred, red)" value="0" min="0" max="255" 
+            onblur="checknum(numred, red)" onkeydown="if (event.key === 'Enter') checknum(numred, red)">
 
-      <input type="text" readonly id="numrojohex" value="00"><br>
+      <input type="text" readonly id="numredhex" value="00"><br>
 
-      Verde: <input type="range" min="0" max="255" id="verde" oninput="actualizarnumero(verde, numverde)" value="0"> 
-      <input type="number" id="numverde"oninput="actualizarnumero(numverde, verde)" value="0" min="0" max="255"
-            onblur="checknum(numverde, verde)" onkeydown="if (event.key === 'Enter') checknum(numverde, verde)">
+      Green: <input type="range" min="0" max="255" id="green" oninput="actualizarnumero(green, numgreen)" value="0"> 
+      <input type="number" id="numgreen"oninput="actualizarnumero(numgreen, green)" value="0" min="0" max="255"
+            onblur="checknum(numgreen, green)" onkeydown="if (event.key === 'Enter') checknum(numgreen, green)">
 
-      <input type="text" readonly id="numverdehex" value="00"><br>
+      <input type="text" readonly id="numgreenhex" value="00"><br>
 
-      Azul.: <input type="range" min="0" max="255" id="azul" oninput="actualizarnumero(azul, numazul)" value="0"> 
-      <input type="number" id="numazul" oninput="actualizarnumero(numazul, azul)" value="0" min="0" max="255"
-            onblur="checknum(numazul, azul)" onkeydown="if (event.key === 'Enter') checknum(numazul, azul)">
+      Blue.: <input type="range" min="0" max="255" id="blue" oninput="actualizarnumero(blue, numblue)" value="0"> 
+      <input type="number" id="numblue" oninput="actualizarnumero(numblue, blue)" value="0" min="0" max="255"
+            onblur="checknum(numblue, blue)" onkeydown="if (event.key === 'Enter') checknum(numblue, blue)">
 
-      <input type="text" readonly id="numazulhex" value="00">
+      <input type="text" readonly id="numbluehex" value="00">
     </div>
 
     <div>
       RGB: <input type="text" readonly id="codigo1"><br>
       Hex: <input type="text" readonly id="codigo2"><br><br>
-      inverso ---------------- <br><br>
+      inverse ---------------- <br><br>
       <input type="text" readonly id="in1" hidden> <input type="text" readonly id="in2" hidden> <input type="text" readonly id="in3" hidden>
       RGB: <input type="text" readonly id="codigo3"><br>
       Hex: <input type="text" readonly id="codigo4"><br>
@@ -48,7 +48,7 @@
       <div id="panel2" class="color-show"></div>
     </div>
 
-    Degradado a gris:
+    Gradient to gray:
     <div class="no-style-div-1">
       <div class="color-palette-1" id="greyscale_1"></div>
       <div class="color-palette-1" id="greyscale_2"></div>
@@ -57,7 +57,7 @@
       <div class="color-palette-1" id="greyscale_5"></div>
     </div>
 
-    Monocromatico:
+    Monochromatic:
     <div class="no-style-div-1">
       <div class="no-style-div-3">
 
