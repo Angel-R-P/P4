@@ -66,15 +66,6 @@ div.color-show{
     height: 50px;
 }
 
-div.color-palette-1{
-    box-shadow: none;
-    margin: 0;
-    min-width: 0;
-    width: 50px;
-    height: 50px;
-    border: none;
-}
-
 div.no-style-div-2{
     all: revert;
     width: fit-content;
@@ -125,4 +116,21 @@ div.no-style-div-4{
     justify-content: center;
     box-shadow: none;
     background: rgb(105, 105, 105);
+}
+
+div.color-palette-1{
+    box-shadow: none;
+    margin: 0;
+    min-width: 0;
+    width: 50px;
+    height: 50px;
+    border: none;
+}
+
+div.color-palette-1:hover{
+    box-shadow: 0px 0px 10px inset black;
+}
+
+div.color-palette-1:active{
+    box-shadow: 0px 0px 15px inset black;
 }

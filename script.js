@@ -198,3 +198,10 @@
         document.getElementById("monochrome_10_" + a).hidden = fullness
     }
 }
+
+
+{
+    function copyToClipboard(x){
+        navigator.clipboard.writeText(x.style.background);
+    }
+}
