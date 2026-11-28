@@ -4,14 +4,14 @@
         rgbToMono()
 
         if (bright.checked == true){
-            monochromaticBright(red, green, blue, "1")
-            monochromaticBright(in1, in2, in3, "2")
+            monochromatic(red, green, blue, "1", true, true)
+            monochromatic(in1, in2, in3, "2", true, true)
         }else if (dark.checked == true){
-            monochromaticDark(red, green, blue, "1")
-            monochromaticDark(in1, in2, in3, "2")
+            monochromatic(red, green, blue, "1", false, true)
+            monochromatic(in1, in2, in3, "2", false, true)
         }else{
-            monochromaticFull(red, green, blue, "1")
-            monochromaticFull(in1, in2, in3, "2")
+            monochromatic(red, green, blue, "1", true, false)
+            monochromatic(in1, in2, in3, "2", true, false)
         }
     }
 }
@@ -123,28 +123,30 @@
     }
 
     // This function its used to calculate a monochromatic palette of
-    // the inputed color from the color itself, to the second more bright color (the last one its pure white)
-    function monochromaticBright(x, y, z, a){
+    // both the inputed color and the inverted color, from the darkest to the brightest
+    function monochromatic(x, y, z, a, bright, fullness){
         document.getElementById("monochrome_1_" + a).style.background = "RGB(" + x.value + "," + y.value + "," + z.value + ")"
 
-        r = Number(x.value)
-        g = Number(y.value)
-        b = Number(z.value)
-        
+        var red = Number(x.value)
+        var green = Number(y.value)
+        var blue = Number(z.value)
+
         // we make the RGB values go from 0 to 1 instead of 0 to 255
-        rrange = r/255
-        grange = g/255
-        brange = b/255
+        var red_range = red/255
+        var green_range = green/255
+        var blue_range = blue/255
 
         // we calculate the largest and tiniest value of the range
         // In order to make the palette, since RGB mixes the brightness of the color
         // in the 3 values, we will transform RGB to HSL
-        // That way, we can change the brightness (l, luminosity) at our needs
-        maxnum = Math.max(rrange, grange, brange)
-        minnum = Math.min(rrange, grange, brange)
-        difference = maxnum - minnum    // difference from from the biggest value to the tiniest
+        // That way, we can change the luminosity (brightness) at our needs
+        var maxnum = Math.max(red_range, green_range, blue_range)
+        var minnum = Math.min(red_range, green_range, blue_range)
+        var difference = maxnum - minnum
 
-        l = (maxnum + minnum) / 2
+        var luminosity = (maxnum + minnum) / 2
+        var saturation
+        var hue
 
 
         // we calculate the saturation, if the difference between the biggest value and the tinies its 0
@@ -159,132 +161,40 @@
         // This means, the closer the luminosity gets to 0.5, the more color there is
         // the furthest it is, then there is less color and more black or white 
         if (difference === 0){
-            s = difference
-            h = 0
+            saturation = difference
+            hue = 0
         }else{
-            s = difference / (1 - Math.abs((l * 2) - 1))
+            saturation = difference / (1 - Math.abs((luminosity * 2) - 1))
 
-            if (maxnum === rrange){
-                h = 60 * ((grange - brange) / difference)
-                if (h < 0) h = h + 360        // Imagine the colors to be in a circle which is divided in 3 sectors, red green and blue respectively
-            }else if (maxnum === grange){                               // This piece of codes tells us 2 things, which sector of the circle the inputed color is
-                h = 60 * (((brange - rrange) / difference) + 2)         // And in which direction it is deviating
-            }else{                                                      // 
-                h = 60 * (((rrange - grange) / difference) + 4)         //
+            if (maxnum === red_range){
+                hue = 60 * (((green_range - blue_range) / difference) % 6)
+            }else if (maxnum === green_range){                                  // Imagine the colors to be in a circle which is divided in 3 sectors, red green and blue respectively
+                hue = 60 * (((blue_range - red_range) / difference) + 2)        // This piece of codes tells us 2 things, which sector of the circle the inputed color is
+            }else{                                                              // And in which direction it is deviating
+                hue = 60 * (((red_range - green_range) / difference) + 4)
             }
         }
 
-        // This is also for the step size, we do 5 instead of 4 this time because the last
-        // step its always white,
-        lfactor = ((l*100)/5)
-
-        document.getElementById("monochrome_2_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 1)) + "%)"
-        document.getElementById("monochrome_3_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 2)) + "%)" 
-        document.getElementById("monochrome_4_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 3)) + "%)"
-        document.getElementById("monochrome_5_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 4)) + "%)"
-        document.getElementById("monochrome_7_" + a).hidden = true
-        document.getElementById("monochrome_8_" + a).hidden = true
-        document.getElementById("monochrome_9_" + a).hidden = true
-        document.getElementById("monochrome_10_" + a).hidden = true
-    }
-
-    // This function does the exact same thing as the previous one
-    // with the only difference being that the limunance exponent its inverted
-    // so it goes from the inputed color to the second darkest, since the darkest one is pure black
-    function monochromaticDark(x, y, z, a){
-        document.getElementById("monochrome_1_" + a).style.background = "RGB(" + x.value + "," + y.value + "," + z.value + ")"
-
-        r = Number(x.value)
-        g = Number(y.value)
-        b = Number(z.value)
-        
-        rrange = r/255
-        grange = g/255
-        brange = b/255
-
-        maxnum = Math.max(rrange, grange, brange)
-        minnum = Math.min(rrange, grange, brange)
-        difference = maxnum - minnum
-
-        l = (maxnum + minnum) / 2
-
-        if (difference === 0){
-            s = difference
-            h = 0
+        if (bright === true){
+            // This is also for the step size, we do 5 instead of 4 this time because the last
+            // step its always white
+            var luminosity_factor = -((luminosity*100)/5)
         }else{
-            s = difference / (1 - Math.abs((l * 2) - 1))
-
-            if (maxnum === rrange){
-                h = 60 * (((grange - brange) / difference) % 6)
-            }else if (maxnum === grange){
-                h = 60 * (((brange - rrange) / difference) + 2)
-            }else{
-                h = 60 * (((rrange - grange) / difference) + 4)
-            }
+            var luminosity_factor = (luminosity*100)/5
         }
 
+        document.getElementById("monochrome_2_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)-(luminosity_factor * 1)) + "%)"
+        document.getElementById("monochrome_3_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)-(luminosity_factor * 2)) + "%)" 
+        document.getElementById("monochrome_4_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)-(luminosity_factor * 3)) + "%)"
+        document.getElementById("monochrome_5_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)-(luminosity_factor * 4)) + "%)"
         
-
-        lfactor = -((l*100)/5)
-
-        document.getElementById("monochrome_2_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 1)) + "%)"
-        document.getElementById("monochrome_3_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 2)) + "%)" 
-        document.getElementById("monochrome_4_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 3)) + "%)"
-        document.getElementById("monochrome_5_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 4)) + "%)"
-        document.getElementById("monochrome_7_" + a).hidden = true
-        document.getElementById("monochrome_8_" + a).hidden = true
-        document.getElementById("monochrome_9_" + a).hidden = true
-        document.getElementById("monochrome_10_" + a).hidden = true
-    }
-
-    // This function also does the same, but gives the full spectrum
-    // from second darkest to second brightest
-    function monochromaticFull(x, y, z, a){
-        document.getElementById("monochrome_1_" + a).style.background = "RGB(" + x.value + "," + y.value + "," + z.value + ")"
-
-        r = Number(x.value)
-        g = Number(y.value)
-        b = Number(z.value)
-        
-        rrange = r/255
-        grange = g/255
-        brange = b/255
-
-        maxnum = Math.max(rrange, grange, brange)
-        minnum = Math.min(rrange, grange, brange)
-        difference = maxnum - minnum
-
-        l = (maxnum + minnum) / 2
-
-        if (difference === 0){
-            s = difference
-            h = 0
-        }else{
-            s = difference / (1 - Math.abs((l * 2) - 1))
-
-            if (maxnum === rrange){
-                h = 60 * (((grange - brange) / difference) % 6)
-            }else if (maxnum === grange){
-                h = 60 * (((brange - rrange) / difference) + 2)
-            }else{
-                h = 60 * (((rrange - grange) / difference) + 4)
-            }
-        }
-
-        lfactor = -((l*100)/5)
-
-        document.getElementById("monochrome_2_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)-(lfactor * 1)) + "%)"
-        document.getElementById("monochrome_3_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)-(lfactor * 2)) + "%)" 
-        document.getElementById("monochrome_4_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)-(lfactor * 3)) + "%)"
-        document.getElementById("monochrome_5_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)-(lfactor * 4)) + "%)"
-        
-        document.getElementById("monochrome_7_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 4)) + "%)"
-        document.getElementById("monochrome_7_" + a).hidden = false
-        document.getElementById("monochrome_8_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 3)) + "%)"
-        document.getElementById("monochrome_8_" + a).hidden = false
-        document.getElementById("monochrome_9_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 2)) + "%)"
-        document.getElementById("monochrome_9_" + a).hidden = false
-        document.getElementById("monochrome_10_" + a).style.background = "HSL(" + h + "," + s*100 + "%," + ((l*100)+(lfactor * 1)) + "%)"
-        document.getElementById("monochrome_10_" + a).hidden = false
+        document.getElementById("monochrome_7_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)+(luminosity_factor * 4)) + "%)"
+        document.getElementById("monochrome_7_" + a).hidden = fullness
+        document.getElementById("monochrome_8_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)+(luminosity_factor * 3)) + "%)"
+        document.getElementById("monochrome_8_" + a).hidden = fullness
+        document.getElementById("monochrome_9_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)+(luminosity_factor * 2)) + "%)"
+        document.getElementById("monochrome_9_" + a).hidden = fullness
+        document.getElementById("monochrome_10_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)+(luminosity_factor * 1)) + "%)"
+        document.getElementById("monochrome_10_" + a).hidden = fullness
     }
 }
