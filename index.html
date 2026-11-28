@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="">
-  <head>
+
+<head>
 
     <meta charset="utf-8">
     <title>Color palettes</title>
@@ -8,91 +9,97 @@
     <link rel="stylesheet" href="style.css">
     <script src="script.js"></script>
 
-  </head>
-  <body onload="update()">
-    
+</head>
+
+<body onload="update()">
+
     <b>ANGEL-R-P</b><br>
     <b>Color palettes</b>
-    
+
     <div>
-      Red..: <input type="range" min="0" max="255" id="red" oninput="updateNumber(red, numred)" value="0"> 
-      <input type="number" id="numred" oninput="updateNumber(numred, red)" value="0" min="0" max="255" 
+        Red..: <input type="range" min="0" max="255" id="red" oninput="updateNumber(red, numred)" value="0">
+        <input type="number" id="numred" oninput="updateNumber(numred, red)" value="0" min="0" max="255"
             onblur="checknum(numred, red)" onkeydown="if (event.key === 'Enter') checknum(numred, red)">
 
-      <input type="text" readonly id="numredhex" value="00"><br>
+        <input type="text" readonly id="numredhex" value="00"><br>
 
-      Green: <input type="range" min="0" max="255" id="green" oninput="updateNumber(green, numgreen)" value="0"> 
-      <input type="number" id="numgreen"oninput="updateNumber(numgreen, green)" value="0" min="0" max="255"
+        Green: <input type="range" min="0" max="255" id="green" oninput="updateNumber(green, numgreen)" value="0">
+        <input type="number" id="numgreen" oninput="updateNumber(numgreen, green)" value="0" min="0" max="255"
             onblur="checknum(numgreen, green)" onkeydown="if (event.key === 'Enter') checknum(numgreen, green)">
 
-      <input type="text" readonly id="numgreenhex" value="00"><br>
+        <input type="text" readonly id="numgreenhex" value="00"><br>
 
-      Blue.: <input type="range" min="0" max="255" id="blue" oninput="updateNumber(blue, numblue)" value="0"> 
-      <input type="number" id="numblue" oninput="updateNumber(numblue, blue)" value="0" min="0" max="255"
+        Blue.: <input type="range" min="0" max="255" id="blue" oninput="updateNumber(blue, numblue)" value="0">
+        <input type="number" id="numblue" oninput="updateNumber(numblue, blue)" value="0" min="0" max="255"
             onblur="checknum(numblue, blue)" onkeydown="if (event.key === 'Enter') checknum(numblue, blue)">
 
-      <input type="text" readonly id="numbluehex" value="00">
+        <input type="text" readonly id="numbluehex" value="00">
     </div>
 
     <div>
-      RGB: <input type="text" readonly id="code1"><br>
-      Hex: <input type="text" readonly id="code2"><br><br>
-      inverse ---------------- <br><br>
-      <input type="text" readonly id="in1" hidden> <input type="text" readonly id="in2" hidden> <input type="text" readonly id="in3" hidden>
-      RGB: <input type="text" readonly id="code3"><br>
-      Hex: <input type="text" readonly id="code4"><br>
+        RGB: <input type="text" readonly id="code1"><br>
+        Hex: <input type="text" readonly id="code2"><br><br>
+        inverse ---------------- <br><br>
+        <input type="text" readonly id="in1" hidden> <input type="text" readonly id="in2" hidden> <input type="text"
+            readonly id="in3" hidden>
+        RGB: <input type="text" readonly id="code3"><br>
+        Hex: <input type="text" readonly id="code4"><br>
     </div>
 
     <div class="no-style-div-1">
-      <div id="panel1" class="color-show"></div>
-      <div id="panel2" class="color-show"></div>
+        <div id="panel1" class="color-show"></div>
+        <div id="panel2" class="color-show"></div>
     </div>
 
     Gradient to gray:
     <div class="no-style-div-1">
-      <div class="color-palette-1" id="greyscale_1"></div>
-      <div class="color-palette-1" id="greyscale_2"></div>
-      <div class="color-palette-1" id="greyscale_3"></div>
-      <div class="color-palette-1" id="greyscale_4"></div>
-      <div class="color-palette-1" id="greyscale_5"></div>
+        <div class="color-palette-1" id="greyscale_1"></div>
+        <div class="color-palette-1" id="greyscale_2"></div>
+        <div class="color-palette-1" id="greyscale_3"></div>
+        <div class="color-palette-1" id="greyscale_4"></div>
+        <div class="color-palette-1" id="greyscale_5"></div>
     </div>
 
     Monochromatic:
     <div class="no-style-div-1">
-      <div class="no-style-div-3">
+        <div class="no-style-div-3">
 
-        <div class="no-style-div-4">
-          <div class="color-palette-1" id="monochrome_7_1" hidden></div>
-          <div class="color-palette-1" id="monochrome_8_1" hidden></div>
-          <div class="color-palette-1" id="monochrome_9_1" hidden></div>
-          <div class="color-palette-1" id="monochrome_10_1" hidden></div>
-          
-          <div class="color-palette-1" id="monochrome_1_1"></div>
-          <div class="color-palette-1" id="monochrome_2_1"></div>
-          <div class="color-palette-1" id="monochrome_3_1"></div>
-          <div class="color-palette-1" id="monochrome_4_1"></div>
-          <div class="color-palette-1" id="monochrome_5_1"></div>
+            <div class="no-style-div-4">
+                <div class="color-palette-1" id="monochrome_7_1" hidden></div>
+                <div class="color-palette-1" id="monochrome_8_1" hidden></div>
+                <div class="color-palette-1" id="monochrome_9_1" hidden></div>
+                <div class="color-palette-1" id="monochrome_10_1" hidden></div>
+
+                <div class="color-palette-1" id="monochrome_1_1"></div>
+                <div class="color-palette-1" id="monochrome_2_1"></div>
+                <div class="color-palette-1" id="monochrome_3_1"></div>
+                <div class="color-palette-1" id="monochrome_4_1"></div>
+                <div class="color-palette-1" id="monochrome_5_1"></div>
+            </div>
+
+            <div class="no-style-div-4">
+                <div class="color-palette-1" id="monochrome_7_2" hidden></div>
+                <div class="color-palette-1" id="monochrome_8_2" hidden></div>
+                <div class="color-palette-1" id="monochrome_9_2" hidden></div>
+                <div class="color-palette-1" id="monochrome_10_2" hidden></div>
+
+                <div class="color-palette-1" id="monochrome_1_2"></div>
+                <div class="color-palette-1" id="monochrome_2_2"></div>
+                <div class="color-palette-1" id="monochrome_3_2"></div>
+                <div class="color-palette-1" id="monochrome_4_2"></div>
+                <div class="color-palette-1" id="monochrome_5_2"></div>
+            </div>
+
         </div>
-
-        <div class="no-style-div-4">
-          <div class="color-palette-1" id="monochrome_7_2" hidden></div>
-          <div class="color-palette-1" id="monochrome_8_2" hidden></div>
-          <div class="color-palette-1" id="monochrome_9_2" hidden></div>
-          <div class="color-palette-1" id="monochrome_10_2" hidden></div>
-          
-          <div class="color-palette-1" id="monochrome_1_2"></div>
-          <div class="color-palette-1" id="monochrome_2_2"></div>
-          <div class="color-palette-1" id="monochrome_3_2"></div>
-          <div class="color-palette-1" id="monochrome_4_2"></div>
-          <div class="color-palette-1" id="monochrome_5_2"></div>
+        <div class="no-style-div-2">
+            <input type="radio" name="monochrome" value="bright" onchange="update()" checked id="bright">
+            <p>Bright</p>
+            <input type="radio" name="monochrome" value="dark" onchange="update()" id="dark">
+            <p>Dark</p>
+            <input type="radio" name="monochrome" value="full" onchange="update()" id="full">
+            <p>Full</p>
         </div>
-
-      </div>
-      <div class="no-style-div-2">
-        <input type="radio" name="monochrome" value="bright" onchange="update()" checked id="bright"><p>Bright</p>
-        <input type="radio" name="monochrome" value="dark" onchange="update()" id="dark"><p>Dark</p>
-        <input type="radio" name="monochrome" value="full" onchange="update()" id="full"><p>Full</p>
-      </div>
     </div>
-  </body>
+</body>
+
 </html>
