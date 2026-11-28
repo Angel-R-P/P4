@@ -13,6 +13,12 @@
             monochromatic(red, green, blue, "1", true, false)
             monochromatic(in1, in2, in3, "2", true, false)
         }
+
+        cuadraticColors()
+        cuadraticPalette(2, 0)
+        cuadraticPalette(3, 1)
+        cuadraticPalette(4, 2)
+        cuadraticPalette(5, 3)
     }
 }
 
@@ -43,30 +49,10 @@
         green.style.accentColor = code2.value
         blue.style.accentColor = code2.value
 
-        // we calculate the distance to the half 255, since its noy
-        // an integer, we have to intercalate between 127 and 128 depending
-        // on if its before of after those 2
-        //
-        // Knowing the distance, we can invert the value easily
-        // like the absolute of a number, but instead of the distance to 0
-        // the distance to the half of 255
-        if (red.value*1 <= 128) {
-            in1.value = red.value*1 + ((128 - red.value*1)*2)-1
-        }else{
-            in1.value = 128 - (red.value*1 - 127)
-        }
-
-        if (green.value*1 <= 128) {
-            in2.value = green.value*1 + ((128 - green.value*1)*2)-1
-        }else{
-            in2.value = 128 - (green.value*1 - 127)
-        }
-
-        if (blue.value*1 <= 128) {
-            in3.value = blue.value*1 + ((128 - blue.value*1)*2)-1
-        }else{
-            in3.value = 128 - (blue.value*1 - 127)
-        }
+        // we invert the color by substracting the RGB values from 255
+        in1.value = 255 - red.value
+        in2.value = 255 - green.value
+        in3.value = 255 - blue.value
 
         panel2.style.background = "RGB(" + in1.value + ", " + in2.value + ", " + in3.value + ")"
 
@@ -127,6 +113,41 @@
     function monochromatic(x, y, z, a, bright, fullness){
         document.getElementById("monochrome_1_" + a).style.background = "RGB(" + x.value + "," + y.value + "," + z.value + ")"
 
+        let [hue, saturation, luminosity] = rgbTohsl(x, y, z)
+
+
+        if (bright === true){
+            // This is also for the step size, we do 6 instead of 4 this time because the first
+            // value its always black and the last value its always white
+            var luminosity_factor = -((luminosity*100)/6)
+        }else{
+            var luminosity_factor = (luminosity*100)/6
+        }
+
+        document.getElementById("monochrome_2_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)-(luminosity_factor * 1)) + "%)"
+        document.getElementById("monochrome_3_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)-(luminosity_factor * 2)) + "%)" 
+        document.getElementById("monochrome_4_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)-(luminosity_factor * 3)) + "%)"
+        document.getElementById("monochrome_5_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)-(luminosity_factor * 4)) + "%)"
+        document.getElementById("monochrome_6_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)-(luminosity_factor * 5)) + "%)"
+
+        document.getElementById("monochrome_7_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)+(luminosity_factor * 4)) + "%)"
+        document.getElementById("monochrome_7_" + a).hidden = fullness
+        document.getElementById("monochrome_8_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)+(luminosity_factor * 3)) + "%)"
+        document.getElementById("monochrome_8_" + a).hidden = fullness
+        document.getElementById("monochrome_9_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)+(luminosity_factor * 2)) + "%)"
+        document.getElementById("monochrome_9_" + a).hidden = fullness
+        document.getElementById("monochrome_10_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)+(luminosity_factor * 1)) + "%)"
+        document.getElementById("monochrome_10_" + a).hidden = fullness
+    }
+}
+
+
+{
+    function copyToClipboard(x){
+        navigator.clipboard.writeText(x.style.background);
+    }
+
+    function rgbTohsl(x, y, z){
         var red = Number(x.value)
         var green = Number(y.value)
         var blue = Number(z.value)
@@ -147,7 +168,6 @@
         var luminosity = (maxnum + minnum) / 2
         var saturation
         var hue
-
 
         // we calculate the saturation, if the difference between the biggest value and the tinies its 0
         // aka all 3 RGB values are the same
@@ -175,33 +195,32 @@
             }
         }
 
-        if (bright === true){
-            // This is also for the step size, we do 5 instead of 4 this time because the last
-            // step its always white
-            var luminosity_factor = -((luminosity*100)/5)
-        }else{
-            var luminosity_factor = (luminosity*100)/5
-        }
-
-        document.getElementById("monochrome_2_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)-(luminosity_factor * 1)) + "%)"
-        document.getElementById("monochrome_3_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)-(luminosity_factor * 2)) + "%)" 
-        document.getElementById("monochrome_4_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)-(luminosity_factor * 3)) + "%)"
-        document.getElementById("monochrome_5_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)-(luminosity_factor * 4)) + "%)"
-        
-        document.getElementById("monochrome_7_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)+(luminosity_factor * 4)) + "%)"
-        document.getElementById("monochrome_7_" + a).hidden = fullness
-        document.getElementById("monochrome_8_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)+(luminosity_factor * 3)) + "%)"
-        document.getElementById("monochrome_8_" + a).hidden = fullness
-        document.getElementById("monochrome_9_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)+(luminosity_factor * 2)) + "%)"
-        document.getElementById("monochrome_9_" + a).hidden = fullness
-        document.getElementById("monochrome_10_" + a).style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100)+(luminosity_factor * 1)) + "%)"
-        document.getElementById("monochrome_10_" + a).hidden = fullness
+        return [hue, saturation, luminosity]
     }
-}
 
+    function cuadraticColors(){
+        let [hue, saturation, luminosity] = rgbTohsl(red, green, blue)
+        cuadratic_1_1.style.background = "HSL(" + (hue+0) + "," + saturation*100 + "%," + luminosity*100 + "%)"
+        cuadratic_1_2.style.background = "HSL(" + (hue+90) + "," + saturation*100 + "%," + luminosity*100 + "%)"
+        cuadratic_1_3.style.background = "HSL(" + (hue+180) + "," + saturation*100 + "%," + luminosity*100 + "%)"
+        cuadratic_1_4.style.background = "HSL(" + (hue+270) + "," + saturation*100 + "%," + luminosity*100 + "%)"
+    }
 
-{
-    function copyToClipboard(x){
-        navigator.clipboard.writeText(x.style.background);
+    function cuadraticPalette(cuadratic_id, cuadratic_sector){
+        let [hue, saturation, luminosity] = rgbTohsl(red, green, blue)
+        hue = hue + (cuadratic_sector * 90)
+
+        var luminosity_factor = (luminosity*100)/6
+
+        document.getElementById("cuadratic_" + cuadratic_id + "_1").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*4)) + "%)"
+        document.getElementById("cuadratic_" + cuadratic_id + "_2").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*3)) + "%)"
+        document.getElementById("cuadratic_" + cuadratic_id + "_3").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*2)) + "%)"
+        document.getElementById("cuadratic_" + cuadratic_id + "_4").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*1)) + "%)"
+        document.getElementById("cuadratic_" + cuadratic_id + "_5").style.background = "HSL(" + hue + "," + saturation*100 + "%," + luminosity*100 + "%)"
+        document.getElementById("cuadratic_" + cuadratic_id + "_6").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*1)) + "%)"
+        document.getElementById("cuadratic_" + cuadratic_id + "_7").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*2)) + "%)"
+        document.getElementById("cuadratic_" + cuadratic_id + "_8").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*3)) + "%)"
+        document.getElementById("cuadratic_" + cuadratic_id + "_9").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*4)) + "%)"
+        document.getElementById("cuadratic_" + cuadratic_id + "_10").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*5)) + "%)"
     }
 }

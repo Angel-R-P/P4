@@ -134,3 +134,19 @@ div.color-palette-1:hover{
 div.color-palette-1:active{
     box-shadow: 0px 0px 15px inset black;
 }
+
+div.no-style-div-3.no-gap{
+    margin: 0;
+}
+
+div.no-style-div-5{
+    all: revert;
+    position: sticky;
+    top: 0;
+    border: none;
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 10px;
+    width: fit-content;
+    box-shadow: none;
+}
