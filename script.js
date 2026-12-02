@@ -1,7 +1,7 @@
 {
     function update(){
         calculateDecToHex()
-        rgbToMono()
+        rgbToGrey()
 
         if (bright.checked == true){
             monochromatic(red, green, blue, "1", true, true)
@@ -15,14 +15,20 @@
         }
 
         cuadraticColors()
-        cuadraticPalette(2, 0)
-        cuadraticPalette(3, 1)
-        cuadraticPalette(4, 2)
-        cuadraticPalette(5, 3)
+        schemePalette("cuadratic_", 2, 0 ,4, 0)
+        schemePalette("cuadratic_", 3, 1, 4, 0)
+        schemePalette("cuadratic_", 4, 2, 4, 0)
+        schemePalette("cuadratic_", 5, 3, 4, 0)
 
-        triadicPalette(2, 0)
-        triadicPalette(3, 1)
-        triadicPalette(4, 2)
+        schemePalette("triadic_", 1, 0, 3, 0)
+        schemePalette("triadic_", 2, 1, 3, 0)
+        schemePalette("triadic_", 3, 2, 3, 0)
+
+        schemePalette("analogous_", 3, 0, analogous_range.value)
+        schemePalette("analogous_", 2, 1, analogous_range.value)
+        schemePalette("analogous_", 1, 2, analogous_range.value)
+        schemePalette("analogous_", 4, -1, analogous_range.value)
+        schemePalette("analogous_", 5, -2, analogous_range.value)
     }
 }
 
@@ -87,7 +93,7 @@
 {
     // This function is used to gradually transform a color to its 
     // grayscale value
-    function rgbToMono(){
+    function rgbToGrey(){
         greyscale_1.style.background = code1.value
 
         r = Number(red.value)
@@ -95,21 +101,21 @@
         b = Number(blue.value)
         media = Math.floor((r + g + b) / 3)
 
-        rdiv = r - media
-        gdiv = g - media
-        bdiv = b - media
+        rdif = r - media
+        gdif = g - media
+        bdif = b - media
 
         // we divide the divisor of the rgb value by the number of steps we want
         // in my case, 4 steps
-        rexpo = Math.floor(rdiv / 4)
-        gexpo = Math.floor(gdiv / 4)
-        bexpo = Math.floor(bdiv / 4)
+        rexpo = rdif / 4
+        gexpo = gdif / 4
+        bexpo = bdif / 4
 
         // for every step, we substract the rgb value by the rgb exponent
-        greyscale_2.style.background = "RGB(" + (r - rexpo*1) + "," + (g - gexpo*1) + "," + (b - bexpo*1) + ")"
-        greyscale_3.style.background = "RGB(" + (r - rexpo*2) + "," + (g - gexpo*2) + "," + (b - bexpo*2) + ")"
-        greyscale_4.style.background = "RGB(" + (r - rexpo*3) + "," + (g - gexpo*3) + "," + (b - bexpo*3) + ")"
-        greyscale_5.style.background = "RGB(" + (r - rexpo*4) + "," + (g - gexpo*4) + "," + (b - bexpo*4) + ")"
+        greyscale_2.style.background = "RGB(" + Math.floor((r - rexpo*1)) + "," + Math.floor((g - gexpo*1)) + "," + Math.floor((b - bexpo*1)) + ")"
+        greyscale_3.style.background = "RGB(" + Math.floor((r - rexpo*2)) + "," + Math.floor((g - gexpo*2)) + "," + Math.floor((b - bexpo*2)) + ")"
+        greyscale_4.style.background = "RGB(" + Math.floor((r - rexpo*3)) + "," + Math.floor((g - gexpo*3)) + "," + Math.floor((b - bexpo*3)) + ")"
+        greyscale_5.style.background = "RGB(" + Math.floor((r - rexpo*4)) + "," + Math.floor((g - gexpo*4)) + "," + Math.floor((b - bexpo*4)) + ")"
     }
 
     // This function its used to calculate a monochromatic palette of
@@ -148,7 +154,7 @@
 
 {
     function copyToClipboard(x){
-        navigator.clipboard.writeText(x.style.background);
+        navigator.clipboard.writeText(x.style.backgroundColor);
     }
 
     function rgbTohsl(x, y, z){
@@ -210,39 +216,21 @@
         cuadratic_1_4.style.background = "HSL(" + (hue+270) + "," + saturation*100 + "%," + luminosity*100 + "%)"
     }
 
-    function cuadraticPalette(cuadratic_id, cuadratic_sector){
+    function schemePalette(sector ,id, row, exponent){
         let [hue, saturation, luminosity] = rgbTohsl(red, green, blue)
-        hue = hue + (cuadratic_sector * 90)
+        hue = hue + (row * (360/(exponent)))
 
         var luminosity_factor = (luminosity*100)/6
 
-        document.getElementById("cuadratic_" + cuadratic_id + "_1").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*4)) + "%)"
-        document.getElementById("cuadratic_" + cuadratic_id + "_2").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*3)) + "%)"
-        document.getElementById("cuadratic_" + cuadratic_id + "_3").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*2)) + "%)"
-        document.getElementById("cuadratic_" + cuadratic_id + "_4").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*1)) + "%)"
-        document.getElementById("cuadratic_" + cuadratic_id + "_5").style.background = "HSL(" + hue + "," + saturation*100 + "%," + luminosity*100 + "%)"
-        document.getElementById("cuadratic_" + cuadratic_id + "_6").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*1)) + "%)"
-        document.getElementById("cuadratic_" + cuadratic_id + "_7").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*2)) + "%)"
-        document.getElementById("cuadratic_" + cuadratic_id + "_8").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*3)) + "%)"
-        document.getElementById("cuadratic_" + cuadratic_id + "_9").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*4)) + "%)"
-        document.getElementById("cuadratic_" + cuadratic_id + "_10").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*5)) + "%)"
-    }
-
-    function triadicPalette(cuadratic_id, cuadratic_sector){
-        let [hue, saturation, luminosity] = rgbTohsl(red, green, blue)
-        hue = hue + (cuadratic_sector * 120)
-
-        var luminosity_factor = (luminosity*100)/6
-
-        document.getElementById("triadic_" + cuadratic_id + "_1").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*4)) + "%)"
-        document.getElementById("triadic_" + cuadratic_id + "_2").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*3)) + "%)"
-        document.getElementById("triadic_" + cuadratic_id + "_3").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*2)) + "%)"
-        document.getElementById("triadic_" + cuadratic_id + "_4").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*1)) + "%)"
-        document.getElementById("triadic_" + cuadratic_id + "_5").style.background = "HSL(" + hue + "," + saturation*100 + "%," + luminosity*100 + "%)"
-        document.getElementById("triadic_" + cuadratic_id + "_6").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*1)) + "%)"
-        document.getElementById("triadic_" + cuadratic_id + "_7").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*2)) + "%)"
-        document.getElementById("triadic_" + cuadratic_id + "_8").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*3)) + "%)"
-        document.getElementById("triadic_" + cuadratic_id + "_9").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*4)) + "%)"
-        document.getElementById("triadic_" + cuadratic_id + "_10").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*5)) + "%)"
+        document.getElementById(sector + id + "_1").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*4)) + "%)"
+        document.getElementById(sector + id + "_2").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*3)) + "%)"
+        document.getElementById(sector + id + "_3").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*2)) + "%)"
+        document.getElementById(sector + id + "_4").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*1)) + "%)"
+        document.getElementById(sector + id + "_5").style.background = "HSL(" + hue + "," + saturation*100 + "%," + luminosity*100 + "%)"
+        document.getElementById(sector + id + "_6").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*1)) + "%)"
+        document.getElementById(sector + id + "_7").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*2)) + "%)"
+        document.getElementById(sector + id + "_8").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*3)) + "%)"
+        document.getElementById(sector + id + "_9").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*4)) + "%)"
+        document.getElementById(sector + id + "_10").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*5)) + "%)"
     }
 }

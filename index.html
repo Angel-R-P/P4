@@ -108,14 +108,14 @@
     Cuadratic:
     <div class="no-style-div-1">
         <div class="no-style-div-4">
-            <div class="color-palette-1" id="cuadratic_1_1"></div>
-            <div class="color-palette-1" id="cuadratic_1_2"></div>
-            <div class="color-palette-1" id="cuadratic_1_3"></div>
-            <div class="color-palette-1" id="cuadratic_1_4"></div>
+            <div class="color-palette-1" id="cuadratic_1_1" onclick="copyToClipboard(this)"></div>
+            <div class="color-palette-1" id="cuadratic_1_2" onclick="copyToClipboard(this)"></div>
+            <div class="color-palette-1" id="cuadratic_1_3" onclick="copyToClipboard(this)"></div>
+            <div class="color-palette-1" id="cuadratic_1_4" onclick="copyToClipboard(this)"></div>
         </div>
     </div>
 
-    Cuadratic monochromatic:
+    Tetradic range:
     <div class="no-style-div-1">
         <div class="no-style-div-3 no-gap">
             <div class="no-style-div-4">
@@ -172,9 +172,22 @@
         </div>
     </div>
 
-    triadic monochromatic:
+    Triadic range:
     <div class="no-style-div-1">
         <div class="no-style-div-3 no-gap">
+            <div class="no-style-div-4">
+                <div class="color-palette-1" id="triadic_1_1" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="triadic_1_2" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="triadic_1_3" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="triadic_1_4" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="triadic_1_5" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="triadic_1_6" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="triadic_1_7" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="triadic_1_8" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="triadic_1_9" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="triadic_1_10" onclick="copyToClipboard(this)"></div>
+            </div>
+
             <div class="no-style-div-4">
                 <div class="color-palette-1" id="triadic_2_1" onclick="copyToClipboard(this)"></div>
                 <div class="color-palette-1" id="triadic_2_2" onclick="copyToClipboard(this)"></div>
@@ -200,18 +213,78 @@
                 <div class="color-palette-1" id="triadic_3_9" onclick="copyToClipboard(this)"></div>
                 <div class="color-palette-1" id="triadic_3_10" onclick="copyToClipboard(this)"></div>
             </div>
+        </div>
+    </div>
+
+    Analogous range:
+    <div class="no-style-div-1">
+        <div class="no-style-div-3 no-gap">
+            <div class="no-style-div-4" style="width: 100%;padding: 10px 0 10px 0;">
+                <input type="range" min="2" max="50" id="analogous_range" oninput="update()" value="20">
+            </div>
+            <div class="no-style-div-4">
+                <div class="color-palette-1" id="analogous_1_1" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_1_2" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_1_3" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_1_4" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_1_5" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_1_6" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_1_7" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_1_8" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_1_9" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_1_10" onclick="copyToClipboard(this)"></div>
+            </div>
 
             <div class="no-style-div-4">
-                <div class="color-palette-1" id="triadic_4_1" onclick="copyToClipboard(this)"></div>
-                <div class="color-palette-1" id="triadic_4_2" onclick="copyToClipboard(this)"></div>
-                <div class="color-palette-1" id="triadic_4_3" onclick="copyToClipboard(this)"></div>
-                <div class="color-palette-1" id="triadic_4_4" onclick="copyToClipboard(this)"></div>
-                <div class="color-palette-1" id="triadic_4_5" onclick="copyToClipboard(this)"></div>
-                <div class="color-palette-1" id="triadic_4_6" onclick="copyToClipboard(this)"></div>
-                <div class="color-palette-1" id="triadic_4_7" onclick="copyToClipboard(this)"></div>
-                <div class="color-palette-1" id="triadic_4_8" onclick="copyToClipboard(this)"></div>
-                <div class="color-palette-1" id="triadic_4_9" onclick="copyToClipboard(this)"></div>
-                <div class="color-palette-1" id="triadic_4_10" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_2_1" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_2_2" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_2_3" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_2_4" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_2_5" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_2_6" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_2_7" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_2_8" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_2_9" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_2_10" onclick="copyToClipboard(this)"></div>
+            </div>
+
+            <div class="no-style-div-4">
+                <div class="color-palette-1" id="analogous_3_1" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_3_2" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_3_3" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_3_4" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_3_5" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_3_6" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_3_7" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_3_8" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_3_9" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_3_10" onclick="copyToClipboard(this)"></div>
+            </div>
+
+            <div class="no-style-div-4">
+                <div class="color-palette-1" id="analogous_4_1" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_4_2" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_4_3" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_4_4" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_4_5" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_4_6" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_4_7" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_4_8" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_4_9" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_4_10" onclick="copyToClipboard(this)"></div>
+            </div>
+
+            <div class="no-style-div-4">
+                <div class="color-palette-1" id="analogous_5_1" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_5_2" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_5_3" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_5_4" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_5_5" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_5_6" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_5_7" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_5_8" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_5_9" onclick="copyToClipboard(this)"></div>
+                <div class="color-palette-1" id="analogous_5_10" onclick="copyToClipboard(this)"></div>
             </div>
         </div>
     </div>
