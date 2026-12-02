@@ -19,6 +19,10 @@
         cuadraticPalette(3, 1)
         cuadraticPalette(4, 2)
         cuadraticPalette(5, 3)
+
+        triadicPalette(2, 0)
+        triadicPalette(3, 1)
+        triadicPalette(4, 2)
     }
 }
 
@@ -222,5 +226,23 @@
         document.getElementById("cuadratic_" + cuadratic_id + "_8").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*3)) + "%)"
         document.getElementById("cuadratic_" + cuadratic_id + "_9").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*4)) + "%)"
         document.getElementById("cuadratic_" + cuadratic_id + "_10").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*5)) + "%)"
+    }
+
+    function triadicPalette(cuadratic_id, cuadratic_sector){
+        let [hue, saturation, luminosity] = rgbTohsl(red, green, blue)
+        hue = hue + (cuadratic_sector * 120)
+
+        var luminosity_factor = (luminosity*100)/6
+
+        document.getElementById("triadic_" + cuadratic_id + "_1").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*4)) + "%)"
+        document.getElementById("triadic_" + cuadratic_id + "_2").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*3)) + "%)"
+        document.getElementById("triadic_" + cuadratic_id + "_3").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*2)) + "%)"
+        document.getElementById("triadic_" + cuadratic_id + "_4").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) - (luminosity_factor*1)) + "%)"
+        document.getElementById("triadic_" + cuadratic_id + "_5").style.background = "HSL(" + hue + "," + saturation*100 + "%," + luminosity*100 + "%)"
+        document.getElementById("triadic_" + cuadratic_id + "_6").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*1)) + "%)"
+        document.getElementById("triadic_" + cuadratic_id + "_7").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*2)) + "%)"
+        document.getElementById("triadic_" + cuadratic_id + "_8").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*3)) + "%)"
+        document.getElementById("triadic_" + cuadratic_id + "_9").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*4)) + "%)"
+        document.getElementById("triadic_" + cuadratic_id + "_10").style.background = "HSL(" + hue + "," + saturation*100 + "%," + ((luminosity*100) + (luminosity_factor*5)) + "%)"
     }
 }
