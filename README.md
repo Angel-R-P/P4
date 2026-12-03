@@ -1,7 +1,8 @@
 # Color palette generator
 
 A web page that given a single color, shows its inverted color
-and a monochromatic palette of both
+and a monochromatic palette of the triadic, tetradic, and analogous schemes
+including a slider to choose the proximity of the analogous colors
 
 ## Use
 
